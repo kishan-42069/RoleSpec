@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruiter Workspace — RoleSpec</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Recruiter Workspace</h1>
+        <p class="page-subtitle">Publish structured job specs, manage openings, and review applicants.</p>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Published Roles</div>
+        <div class="kpi-value" id="kpi-recruiter-jobs">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Applicants</div>
+        <div class="kpi-value" id="kpi-recruiter-applicants">0</div>
+      </div>
+    </div>
+
+    <div id="recruiter-page-alert" data-testid="recruiter-page-alert" class="alert hidden" role="alert"></div>
+
+    <div class="recruiter-layout">
+      <section class="card" aria-labelledby="job-form-heading">
+        <h2 id="job-form-heading" style="margin-top: 0; font-size: 1.15rem;">Post a New Job</h2>
+
+        <div id="job-form-alert" data-testid="job-form-alert" class="alert hidden" role="alert"></div>
+
+        <form id="recruiter-job-form" data-testid="recruiter-job-form" novalidate>
+          <input type="hidden" id="editing-job-id" value="" />
+
+          <div class="recruiter-form-grid">
+            <div class="form-group">
+              <label for="job-title">Job Title</label>
+              <input type="text" id="job-title" name="title" data-testid="job-title-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="job-company">Company</label>
+              <input type="text" id="job-company" name="company" data-testid="job-company-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="job-location">Location</label>
+              <input type="text" id="job-location" name="location" data-testid="job-location-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="job-type">Job Type</label>
+              <select id="job-type" name="job_type" data-testid="job-type-select" required>
+                <option value="Full-time">Full-time</option>
+                <option value="Internship">Internship</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="job-salary-min">Minimum Salary (INR)</label>
+              <input type="number" id="job-salary-min" name="salary_min" data-testid="job-salary-min-input" min="0" required />
+            </div>
+
+            <div class="form-group">
+              <label for="job-salary-max">Maximum Salary (INR)</label>
+              <input type="number" id="job-salary-max" name="salary_max" data-testid="job-salary-max-input" min="0" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="job-description">Job Description</label>
+            <textarea id="job-description" name="description" data-testid="job-description-input" rows="3" required></textarea>
+          </div>
+
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <button type="submit" id="save-job-btn" data-testid="save-job-btn" class="btn btn-primary">
+              Create Job
+            </button>
+            <button type="button" id="cancel-edit-btn" data-testid="cancel-edit-btn" class="btn btn-secondary hidden">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <section class="card" aria-labelledby="posted-jobs-heading">
+          <h2 id="posted-jobs-heading" style="margin-top: 0; font-size: 1.15rem;">My Posted Jobs</h2>
+
+          <div id="recruiter-loading" data-testid="recruiter-loading" class="spinner-wrap hidden" role="status">
+            <div class="spinner" aria-hidden="true"></div>
+            <span>Loading posted jobs...</span>
+          </div>
+
+          <div id="recruiter-jobs-empty" data-testid="recruiter-jobs-empty" class="empty-state hidden">
+            <p style="margin: 0;">You have not posted any jobs yet.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table id="recruiter-jobs-table" data-testid="recruiter-jobs-table" class="hidden">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Company</th>
+                  <th>Location</th>
+                  <th>Type</th>
+                  <th>Salary</th>
+                  <th>Applicants</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recruiter-jobs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="applicants-section" data-testid="applicants-section" class="card hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+            <h2 id="applicants-heading" style="margin: 0; font-size: 1.15rem;">Applicants</h2>
+            <button type="button" id="close-applicants-btn" data-testid="close-applicants-btn" class="btn btn-secondary btn-sm">
+              Close
+            </button>
+          </div>
+
+          <div id="applicants-empty" data-testid="applicants-empty" class="empty-state hidden">
+            <p style="margin: 0;">No applicants for this job yet.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table id="applicants-table" data-testid="applicants-table" class="hidden">
+              <thead>
+                <tr>
+                  <th>Applicant</th>
+                  <th>Resume</th>
+                  <th>Cover Note</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="applicants-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/recruiter-dashboard.js"></script>
+</body>
+</html>

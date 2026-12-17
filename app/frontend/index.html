@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoleSpec — Structured Hiring &amp; Job Search</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <section class="hero-editorial" aria-labelledby="hero-heading">
+      <div>
+        <span class="eyebrow">RoleSpec Hiring Platform</span>
+        <h1 id="hero-heading">Clear specs, transparent roles, faster hiring.</h1>
+        <p class="hero-lead">
+          Search verified engineering and QA positions with upfront salary ranges, apply with a
+          single resume upload, and track every stage from application to shortlist.
+        </p>
+
+        <form id="home-quick-search" class="quick-search-bar" role="search" aria-label="Quick job search">
+          <input
+            type="text"
+            id="home-search-q"
+            aria-label="Search job title or skill"
+            placeholder="Search role, company, or skill..."
+          />
+          <select id="home-search-type" aria-label="Filter by job type">
+            <option value="">All Types</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Find Roles</button>
+        </form>
+
+        <div class="pill-row" style="margin-top: 0.9rem; margin-bottom: 0;">
+          <span style="font-size: 0.82rem; color: var(--text-soft); font-weight: 600;">Popular:</span>
+          <a href="/jobs.html?type=Full-time" class="pill-btn">Full-time</a>
+          <a href="/jobs.html?type=Remote" class="pill-btn">Remote</a>
+          <a href="/jobs.html?type=Internship" class="pill-btn">Internship</a>
+        </div>
+      </div>
+
+      <aside class="hero-side-panel" aria-label="Live portal snapshot">
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <span class="hero-stat-value tabular" id="stat-total-jobs">--</span>
+            <span class="hero-stat-label">Open Roles</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value tabular" id="stat-remote-jobs">--</span>
+            <span class="hero-stat-label">Remote Friendly</span>
+          </div>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 0.9rem;">
+          Ready to explore? Jump straight into the role directory or sign in with a demo account.
+        </p>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <a href="/jobs.html" id="hero-browse-btn" data-testid="hero-browse-btn" class="btn btn-primary btn-sm">
+            Browse All Jobs
+          </a>
+          <a href="/login.html" id="hero-login-btn" data-testid="hero-login-btn" class="btn btn-secondary btn-sm">
+            Sign In
+          </a>
+          <a href="/register.html" id="hero-register-btn" data-testid="hero-register-btn" class="btn btn-secondary btn-sm">
+            Create Account
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <section style="margin-top: 1.75rem;" aria-labelledby="featured-heading">
+      <div class="page-header" style="margin-bottom: 0.85rem;">
+        <div>
+          <h2 id="featured-heading" style="margin: 0; font-size: 1.25rem;">Latest Open Roles</h2>
+          <p class="page-subtitle">Click any position to view full specifications and apply.</p>
+        </div>
+        <a href="/jobs.html" class="btn btn-secondary btn-sm">View all openings &rarr;</a>
+      </div>
+      <div id="home-featured-jobs" class="grid-jobs"></div>
+    </section>
+
+    <section class="grid-2" aria-label="RoleSpec Workflows">
+      <article class="card">
+        <h3 style="margin-top: 0;">For Candidates</h3>
+        <p style="color: var(--text-muted); margin-bottom: 0.75rem;">
+          Filter by keyword, location, employment type, and salary band. Upload PDF/DOCX resumes
+          and monitor live application stages in your dashboard.
+        </p>
+        <p style="font-size: 0.84rem; color: var(--text-soft); margin: 0;">
+          Demo: <code>seeker@test.com</code> / <code>Seeker@123</code>
+        </p>
+      </article>
+
+      <article class="card">
+        <h3 style="margin-top: 0;">For Hiring Teams</h3>
+        <p style="color: var(--text-muted); margin-bottom: 0.75rem;">
+          Publish structured job specs, edit salary bands or descriptions anytime, review applicant
+          cover notes, and move candidates through review stages.
+        </p>
+        <p style="font-size: 0.84rem; color: var(--text-soft); margin: 0;">
+          Demo: <code>recruiter@test.com</code> / <code>Recruiter@123</code>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script type="module">
+    import { apiRequest } from '/js/api.js';
+    import { renderNavbar } from '/js/auth.js';
+    import { escapeHtml, formatSalary } from '/js/ui.js';
+
+    renderNavbar('home');
+
+    const quickForm = document.getElementById('home-quick-search');
+    quickForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const params = new URLSearchParams();
+      const q = document.getElementById('home-search-q').value.trim();
+      const type = document.getElementById('home-search-type').value;
+      if (q) params.set('q', q);
+      if (type) params.set('type', type);
+      const qs = params.toString();
+      window.location.href = `/jobs.html${qs ? '?' + qs : ''}`;
+    });
+
+    async function loadPreview() {
+      try {
+        const data = await apiRequest('/api/jobs');
+        const jobs = data.jobs || [];
+        document.getElementById('stat-total-jobs').textContent = String(jobs.length);
+        document.getElementById('stat-remote-jobs').textContent = String(
+          jobs.filter((j) => j.job_type === 'Remote').length
+        );
+        const featured = jobs.slice(0, 3);
+        document.getElementById('home-featured-jobs').innerHTML = featured
+          .map(
+            (job) => `
+            <article class="card job-card" onclick="window.location.href='/job-detail.html?id=${job.id}'">
+              <div>
+                <div class="job-card-head">
+                  <div style="display: flex; gap: 0.7rem; align-items: center;">
+                    <span class="company-monogram" aria-hidden="true">${escapeHtml(job.company.slice(0, 2).toUpperCase())}</span>
+                    <div>
+                      <h3>${escapeHtml(job.title)}</h3>
+                      <p class="job-meta">${escapeHtml(job.company)} &bull; ${escapeHtml(job.location)}</p>
+                    </div>
+                  </div>
+                  <span class="badge badge-type">${escapeHtml(job.job_type)}</span>
+                </div>
+                <p class="job-salary" style="margin: 0.75rem 0 0;">${formatSalary(job.salary_min, job.salary_max)}</p>
+              </div>
+              <div>
+                <a href="/job-detail.html?id=${job.id}" class="btn btn-secondary btn-sm">View Role</a>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+      } catch {
+        // Keep page clean if backend is momentarily unavailable.
+      }
+    }
+
+    loadPreview();
+  </script>
+</body>
+</html>

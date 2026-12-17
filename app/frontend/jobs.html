@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Roles — RoleSpec</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Explore Open Roles</h1>
+        <p class="page-subtitle" id="jobs-result-count">Loading available positions...</p>
+      </div>
+    </div>
+
+    <div id="page-alert" data-testid="page-alert" class="alert hidden" role="alert"></div>
+
+    <section class="card" aria-label="Job Search Filters">
+      <div class="pill-row" role="group" aria-label="Quick job type filter">
+        <button type="button" class="pill-btn active" data-type-pill="">All Roles</button>
+        <button type="button" class="pill-btn" data-type-pill="Full-time">Full-time</button>
+        <button type="button" class="pill-btn" data-type-pill="Internship">Internship</button>
+        <button type="button" class="pill-btn" data-type-pill="Remote">Remote</button>
+      </div>
+
+      <form id="job-filter-form" data-testid="job-filter-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="filter-keyword">Keyword</label>
+            <input
+              type="text"
+              id="filter-keyword"
+              name="q"
+              data-testid="filter-keyword"
+              placeholder="e.g. QA, Node.js, Frontend"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="filter-location">Location</label>
+            <input
+              type="text"
+              id="filter-location"
+              name="location"
+              data-testid="filter-location"
+              placeholder="e.g. Bengaluru, Remote"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="filter-type">Job Type</label>
+            <select id="filter-type" name="type" data-testid="filter-type">
+              <option value="">All Types</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Internship">Internship</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-min-salary">Min Salary (INR)</label>
+            <input
+              type="number"
+              id="filter-min-salary"
+              name="minSalary"
+              data-testid="filter-min-salary"
+              placeholder="e.g. 500000"
+              min="0"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="filter-max-salary">Max Salary (INR)</label>
+            <input
+              type="number"
+              id="filter-max-salary"
+              name="maxSalary"
+              data-testid="filter-max-salary"
+              placeholder="e.g. 2000000"
+              min="0"
+            />
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button
+            type="submit"
+            id="search-jobs-btn"
+            data-testid="search-jobs-btn"
+            class="btn btn-primary"
+          >
+            Search Jobs
+          </button>
+          <button
+            type="button"
+            id="clear-filters-btn"
+            data-testid="clear-filters-btn"
+            class="btn btn-secondary"
+          >
+            Clear Filters
+          </button>
+        </div>
+
+        <div id="active-filter-chips" class="active-chips hidden" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <div
+      id="loading-spinner"
+      data-testid="loading-spinner"
+      class="spinner-wrap hidden"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Loading roles...</span>
+    </div>
+
+    <div id="jobs-error-banner" data-testid="error-banner" class="alert alert-error hidden" role="alert" style="margin-top: 1rem;">
+      <span id="jobs-error-text">Unable to load jobs. Please try again.</span>
+      <button type="button" id="retry-jobs-btn" data-testid="retry-jobs-btn" class="btn btn-secondary btn-sm" style="margin-left: 0.75rem;">
+        Retry
+      </button>
+    </div>
+
+    <section id="jobs-empty-state" data-testid="empty-state" class="empty-state hidden">
+      <h2 style="margin-top: 0;">No jobs found</h2>
+      <p style="color: var(--text-muted);">Try clearing a filter or searching with broader keywords.</p>
+      <button type="button" id="empty-reset-btn" data-testid="empty-reset-btn" class="btn btn-secondary">
+        Reset Filters
+      </button>
+    </section>
+
+    <div id="jobs-layout" class="jobs-layout no-preview">
+      <section id="jobs-grid" data-testid="jobs-grid" class="grid-jobs" aria-label="Job Listings"></section>
+
+      <aside id="job-preview-panel" class="card preview-panel hidden" aria-label="Role Quick Preview">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+          <span class="badge badge-type" id="preview-type"></span>
+          <button type="button" id="close-preview-btn" class="btn btn-secondary btn-sm" aria-label="Close preview">
+            Close
+          </button>
+        </div>
+        <h2 id="preview-title" style="margin: 0.75rem 0 0.2rem; font-size: 1.2rem;"></h2>
+        <p id="preview-meta" class="job-meta"></p>
+        <p id="preview-salary" class="job-salary" style="margin: 0.75rem 0;"></p>
+        <p id="preview-description" style="font-size: 0.9rem; color: var(--text-muted); white-space: pre-line;"></p>
+        <a id="preview-apply-link" href="#" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+          Open Full Spec &amp; Apply
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/js/jobs.js"></script>
+</body>
+</html>

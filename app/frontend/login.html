@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — RoleSpec</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <section class="card auth-card" aria-labelledby="login-heading">
+      <h1 id="login-heading" style="margin-top: 0; font-size: 1.5rem;">Sign in to RoleSpec</h1>
+      <p style="color: var(--text-muted); margin-top: -0.25rem; font-size: 0.92rem;">
+        Access your Job Seeker applications or Recruiter workspace.
+      </p>
+
+      <div id="login-alert" data-testid="login-alert" class="alert hidden" role="alert"></div>
+
+      <form id="login-form" data-testid="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            data-testid="login-email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              data-testid="login-password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              id="toggle-login-password"
+              class="password-toggle"
+              aria-label="Toggle password visibility"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="login-submit-btn"
+          data-testid="login-submit-btn"
+          class="btn btn-primary"
+          style="width: 100%;"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <div class="demo-fill-row">
+        <span style="width: 100%; font-size: 0.8rem; color: var(--text-soft); font-weight: 600;">
+          Quick Demo Fill:
+        </span>
+        <button type="button" id="fill-seeker-demo" class="btn btn-secondary btn-sm">
+          Fill Seeker Demo
+        </button>
+        <button type="button" id="fill-recruiter-demo" class="btn btn-secondary btn-sm">
+          Fill Recruiter Demo
+        </button>
+      </div>
+
+      <p style="margin-top: 1.15rem; margin-bottom: 0; font-size: 0.9rem; color: var(--text-muted);">
+        New to RoleSpec? <a href="/register.html" data-testid="go-register-link">Create an account</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

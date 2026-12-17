@@ -1,0 +1,16 @@
+{
+  "name": "job-testing-portal-playwright",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript E2E test automation suite (POM) for the Job Testing Portal",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

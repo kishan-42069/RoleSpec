@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — RoleSpec</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <section class="card auth-card" aria-labelledby="register-heading">
+      <h1 id="register-heading" style="margin-top: 0; font-size: 1.5rem;">Create your RoleSpec account</h1>
+      <p style="color: var(--text-muted); margin-top: -0.25rem; font-size: 0.92rem;">
+        Choose whether you are applying for roles or hiring talent.
+      </p>
+
+      <div id="register-alert" data-testid="register-alert" class="alert hidden" role="alert"></div>
+
+      <form id="register-form" data-testid="register-form" novalidate>
+        <div class="form-group">
+          <label for="register-name">Full Name</label>
+          <input
+            type="text"
+            id="register-name"
+            name="name"
+            data-testid="register-name"
+            placeholder="Alex Rivera"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email Address</label>
+          <input
+            type="email"
+            id="register-email"
+            name="email"
+            data-testid="register-email"
+            placeholder="alex@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="register-password"
+              name="password"
+              data-testid="register-password"
+              placeholder="Create a strong password"
+              required
+            />
+            <button
+              type="button"
+              id="toggle-register-password"
+              class="password-toggle"
+              aria-label="Toggle password visibility"
+            >
+              Show
+            </button>
+          </div>
+          <ul class="strength-list" id="password-strength-list" aria-live="polite">
+            <li class="strength-item" data-rule="length">8+ characters</li>
+            <li class="strength-item" data-rule="case">Upper &amp; lowercase</li>
+            <li class="strength-item" data-rule="digit">At least 1 digit</li>
+            <li class="strength-item" data-rule="special">1 special character</li>
+          </ul>
+        </div>
+
+        <div class="form-group">
+          <label for="register-role">Account Role</label>
+          <div class="role-cards" aria-label="Quick role selection">
+            <button type="button" class="role-card selected" data-role-card="seeker">
+              <strong>Job Seeker</strong>
+              <span>Browse &amp; apply to roles</span>
+            </button>
+            <button type="button" class="role-card" data-role-card="recruiter">
+              <strong>Recruiter</strong>
+              <span>Post roles &amp; review talent</span>
+            </button>
+          </div>
+          <select id="register-role" name="role" data-testid="register-role" required>
+            <option value="seeker">Job Seeker</option>
+            <option value="recruiter">Recruiter</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          id="register-submit-btn"
+          data-testid="register-submit-btn"
+          class="btn btn-primary"
+          style="width: 100%;"
+        >
+          Create Account
+        </button>
+      </form>
+
+      <p style="margin-top: 1.15rem; margin-bottom: 0; font-size: 0.9rem; color: var(--text-muted);">
+        Already registered? <a href="/login.html" data-testid="go-login-link">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>

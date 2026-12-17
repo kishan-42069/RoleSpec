@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Applications — RoleSpec</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>My Applications</h1>
+        <p class="page-subtitle">Track every role you have applied to and filter by stage.</p>
+      </div>
+      <a href="/jobs.html" class="btn btn-primary btn-sm" data-testid="browse-more-jobs-btn">Browse More Jobs</a>
+    </div>
+
+    <div class="kpi-strip" id="seeker-kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Applied</div>
+        <div class="kpi-value" id="kpi-seeker-total">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Under Review</div>
+        <div class="kpi-value" id="kpi-seeker-review">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Shortlisted</div>
+        <div class="kpi-value" id="kpi-seeker-shortlisted">0</div>
+      </div>
+    </div>
+
+    <div id="seeker-loading" data-testid="seeker-loading" class="spinner-wrap" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Loading your applications...</span>
+    </div>
+
+    <div id="seeker-alert" data-testid="seeker-alert" class="alert hidden" role="alert"></div>
+
+    <section id="seeker-empty" data-testid="seeker-empty" class="empty-state hidden">
+      <h2 style="margin-top: 0;">No applications yet</h2>
+      <p style="color: var(--text-muted);">Browse open positions and submit your first application.</p>
+      <a href="/jobs.html" class="btn btn-primary">Explore Roles</a>
+    </section>
+
+    <div id="seeker-tabs" class="tab-bar hidden" role="tablist" aria-label="Filter applications by status">
+      <button type="button" class="tab-btn active" data-status-tab="ALL">All</button>
+      <button type="button" class="tab-btn" data-status-tab="Applied">Applied</button>
+      <button type="button" class="tab-btn" data-status-tab="Under Review">Under Review</button>
+      <button type="button" class="tab-btn" data-status-tab="Shortlisted">Shortlisted</button>
+      <button type="button" class="tab-btn" data-status-tab="Rejected">Rejected</button>
+    </div>
+
+    <section id="applications-card" class="card hidden">
+      <div class="table-wrap">
+        <table data-testid="applications-table">
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Resume</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="applications-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/seeker-dashboard.js"></script>
+</body>
+</html>

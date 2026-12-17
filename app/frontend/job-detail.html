@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Role Specification — RoleSpec</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main class="container">
+    <p style="margin-top: 0;">
+      <a href="/jobs.html" data-testid="back-to-jobs-link">&larr; Back to Open Roles</a>
+    </p>
+
+    <div id="detail-loading" data-testid="detail-loading" class="spinner-wrap" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Loading role specification...</span>
+    </div>
+
+    <div id="detail-error" data-testid="detail-error" class="alert alert-error hidden" role="alert"></div>
+
+    <div class="detail-layout">
+      <article id="job-detail-card" data-testid="job-detail-card" class="card hidden"></article>
+
+      <section id="apply-section" data-testid="apply-section" class="card hidden">
+        <h2 style="margin-top: 0; font-size: 1.2rem;">Apply for this Role</h2>
+
+        <div id="apply-auth-notice" data-testid="apply-auth-notice" class="alert alert-info hidden">
+          Please <a href="/login.html" data-testid="apply-login-link">sign in as a Job Seeker</a> to apply.
+        </div>
+
+        <div id="already-applied-banner" data-testid="already-applied-banner" class="alert alert-success hidden">
+          You have already applied for this position.
+          <button type="button" data-testid="applied-status-btn" class="btn btn-secondary btn-sm" disabled style="margin-left: 0.75rem;">
+            Already Applied
+          </button>
+        </div>
+
+        <div id="apply-alert" data-testid="apply-alert" class="alert hidden" role="alert"></div>
+
+        <form id="apply-form" data-testid="apply-form" class="hidden" novalidate>
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <label for="cover-note">Cover Note</label>
+              <span id="cover-note-counter" class="field-hint" style="margin: 0;">0 chars</span>
+            </div>
+            <textarea
+              id="cover-note"
+              name="cover_note"
+              data-testid="cover-note"
+              rows="4"
+              placeholder="Briefly highlight relevant experience for this role..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="resume-upload">Resume (PDF or DOCX, max 5 MB)</label>
+            <div id="resume-dropzone" class="dropzone">
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+                Drag &amp; drop your resume here or choose a file below
+              </p>
+              <input
+                type="file"
+                id="resume-upload"
+                name="resume"
+                data-testid="resume-upload"
+                accept=".pdf,.docx"
+                required
+              />
+              <div id="resume-file-pill" class="dropzone-file-pill hidden"></div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="apply-submit-btn"
+            data-testid="apply-submit-btn"
+            class="btn btn-primary"
+            style="width: 100%;"
+          >
+            Submit Application
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/job-detail.js"></script>
+</body>
+</html>
